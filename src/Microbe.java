@@ -98,6 +98,9 @@ public class Microbe {
         if(!canDivide()){
             return null;
         }
-        
+        energy = energy/2;
+        Microbe daughter = new Microbe(name+" -g"+(generation+1),species,energy,size); //New data for new Microbe
+        daughter.generation += 1; // Incremented generation of the new Microbe
+        return daughter;
     }
 }
