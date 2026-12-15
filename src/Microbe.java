@@ -18,13 +18,26 @@ public class Microbe {
         if (size>0.5 && size<10.0) this.size = size;
         else this.size = 1.0; // Default for size
     }
+    public Microbe(String name, String species){
+        if (!name.isBlank()) this.name = name;
+        else this.name = "microbe"; // Default for name
+
+        if (!species.isBlank()) this.species = species;
+        else this.species = "unknown"; // Default for species
+        this.size = 1.0;
+        this.energy = 50;
+    }
 
     public String getName() {
         return name;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public boolean setName(String name) {
+        if (!name.isBlank()) {
+            this.name = name;
+            return true;
+        }
+        return false;
     }
 
     public int getEnergy() {
@@ -46,7 +59,45 @@ public class Microbe {
         return size;
     }
 
-    public void setSize(double size) {
-        this.size = size;
+    public boolean setSize(double size) {
+        if (size>0.5 && size<10.0){
+            this.size = size;
+            return true;
+        }
+        return false;
+    }
+    public boolean eat(int food){
+        if(food <= 0 || !isAlive()){
+            return false;
+        }
+        energy = Math.min(food + energy, 100);
+        return true;
+    }
+    public int metabolism(){
+        return ((int) Math.ceil(size*3));
+    }
+    public void live(){
+        if (isAlive()){
+            energy-=metabolism();
+            if(energy<0){
+                energy = 0;
+                alive = false;
+            }
+        }
+    }
+    public boolean canDivide(){
+        return (isAlive() && getEnergy()>=80);
+    }
+    public String toString(){
+        return "name: "+name+
+                " species: "+species+
+                " energy: "+energy+
+                " size: "+size+" generation: "+generation+" alive: "+alive;
+    }
+    public Microbe divide(){
+        if(!canDivide()){
+            return null;
+        }
+        
     }
 }
