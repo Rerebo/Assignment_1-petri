@@ -51,6 +51,10 @@ public class PetriDish {
             slots[i].eat(portion);
         }
     }
+    // Decided to add random fun
+    public void feedOne(int portion, int choice) {
+            slots[choice].eat(portion);
+    }
     public int tick() { // Haha, tick minecraft
         tickNumber++;
         int before = count;
