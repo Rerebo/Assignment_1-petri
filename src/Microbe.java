@@ -6,11 +6,11 @@ public class Microbe {
     private int generation = 1;
     private boolean alive = true;
     public Microbe(String name, String species, int energy, double size){
-        if (name == null || !name.isBlank()) this.name = name;
-        else this.name = "microbe"; // Default for name
+        if (name == null || name.isBlank()) this.name = "microbe";
+        else this.name = name;
         // Bruh stupid bug, i swear this one is first and last one omw
-        if (species == null || !species.isBlank() ) this.species = species;
-        else this.species = "unknown"; // Default for species
+        if (species == null || species.isBlank()) this.species = "unknown";
+        else this.species = species; // Default for species
 
         if (energy >= 0 && energy <= 100) this.energy = energy;
         else this.energy = 50; // Default value for energy
@@ -26,13 +26,13 @@ public class Microbe {
     public String getName() {
         return name;
     }
-
+    //Def third time the charm
     public boolean setName(String name) {
-        if (name == null || !name.isBlank()) {
-            this.name = name;
-            return true;
+        if (name == null || name.isBlank()) {
+            return false;
         }
-        return false;
+        this.name = name;
+        return true;
     }
 
     public int getEnergy() {
