@@ -9,7 +9,7 @@ public class Microbe {
         if (name == null || !name.isBlank()) this.name = name;
         else this.name = "microbe"; // Default for name
         // Bruh stupid bug, i swear this one is first and last one omw
-        if (name == null || !species.isBlank() ) this.species = species;
+        if (species == null || !species.isBlank() ) this.species = species;
         else this.species = "unknown"; // Default for species
 
         if (energy >= 0 && energy <= 100) this.energy = energy;
@@ -28,7 +28,7 @@ public class Microbe {
     }
 
     public boolean setName(String name) {
-        if (!name.isBlank()) {
+        if (name == null || !name.isBlank()) {
             this.name = name;
             return true;
         }
