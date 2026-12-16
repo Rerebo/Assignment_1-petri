@@ -30,6 +30,11 @@ public class Main {
                 dish.feedOne(foodAmount, choice); // Random cells gets fed
                 System.out.printf("||| Random Feeding time for microbe %s (+%d energy)! |||",chosenName,foodAmount);
             }
+            else if (Math.random() <= 0.05){
+                int allRandom = rand.nextInt(60)+1;
+                dish.feedAll(allRandom);
+                System.out.printf("||| Random Feeding time for all microbes (+%d energy)! |||",allRandom);
+            }
             if (t == 5 || t == 6) {
                 System.out.println("||| Feeding time for all microbes (+15 energy) |||");
                 dish.feedAll(10);
