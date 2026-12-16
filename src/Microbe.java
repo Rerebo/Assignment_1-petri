@@ -6,26 +6,21 @@ public class Microbe {
     private int generation = 1;
     private boolean alive = true;
     public Microbe(String name, String species, int energy, double size){
-        if (!name.isBlank()) this.name = name;
+        if (name == null || !name.isBlank()) this.name = name;
         else this.name = "microbe"; // Default for name
-
-        if (!species.isBlank()) this.species = species;
+        // Bruh stupid bug, i swear this one is first and last one omw
+        if (name == null || !species.isBlank() ) this.species = species;
         else this.species = "unknown"; // Default for species
 
-        if (energy<100 && energy>0) this.energy = energy;
+        if (energy >= 0 && energy <= 100) this.energy = energy;
         else this.energy = 50; // Default value for energy
 
-        if (size>0.5 && size<10.0) this.size = size;
+        if (size >= 0.5 && size <= 10.0) this.size = size;
         else this.size = 1.0; // Default for size
     }
-    public Microbe(String name, String species){
-        if (!name.isBlank()) this.name = name;
-        else this.name = "microbe"; // Default for name
-
-        if (!species.isBlank()) this.species = species;
-        else this.species = "unknown"; // Default for species
-        this.size = 1.0;
-        this.energy = 50;
+    // Genio, didn't know i could do this lmao
+    public Microbe(String name, String species) {
+        this(name, species, 50, 1.0);
     }
 
     public String getName() {
@@ -59,18 +54,29 @@ public class Microbe {
         return size;
     }
 
+    public String getSpecies() {
+        return species;
+    }
+
     public boolean setSize(double size) {
-        if (size>0.5 && size<10.0){
+        if (size >= 0.5 && size <= 10.0){
             this.size = size;
             return true;
         }
         return false;
     }
-    public boolean eat(int food){
-        if(food <= 0 || !isAlive()){
+    // how did i even do these mistakes
+    public boolean eat(int food) {
+        if (!isAlive() || food <= 0) {
             return false;
         }
-        energy = Math.min(food + energy, 100);
+
+        if (food >= 100 - energy) {
+            energy = 100;
+        } else {
+            energy += food;
+        }
+
         return true;
     }
     public int metabolism(){
@@ -78,8 +84,8 @@ public class Microbe {
     }
     public void live(){
         if (isAlive()){
-            energy-=metabolism();
-            if(energy<0){
+            energy -= metabolism();
+            if(energy <= 0){
                 energy = 0;
                 alive = false;
             }
@@ -88,18 +94,20 @@ public class Microbe {
     public boolean canDivide(){
         return (isAlive() && getEnergy()>=80);
     }
-    public String toString(){
-        return "name: "+name+
-                " species: "+species+
-                " energy: "+energy+
-                " size: "+size+" generation: "+generation+" alive: "+alive;
+    @Override // Overriding default object function
+    // Genuinely forgot abt this Assignment btw btw
+    public String toString() {
+        String status = isAlive() ? "alive" : "dead";
+        // Replaced previous abhorrent and horrendous formatting with String.format. Also redid .1f frgot about it
+        return String.format("%s (%s) \\ Generation: %d \\ Energy: %d \\ Size: %.1f \\ %s",
+                name, species, generation, energy, size, status);
     }
     public Microbe divide(){
         if(!canDivide()){
             return null;
         }
         energy = energy/2;
-        Microbe daughter = new Microbe(name+" -g"+(generation+1),species,energy,size); //New data for new Microbe
+        Microbe daughter = new Microbe(name+"-g"+(generation+1),species,energy,size); //New data for new Microbe
         daughter.generation += 1; // Incremented generation of the new Microbe
         return daughter;
     }
